@@ -1,4 +1,5 @@
-:HL["/_next/static/chunks/43gnvqubiw-pw.css","style"]
+:HL["/_next/static/chunks/2uh6nyi0b9z3j.css","style"]
 :HC["/",""]
+:HL["/images/avatar.webp","image",{"imageSizes":"44px","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"7sVFCfQfiDJLQP5LQ_DvA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"b-Y66RuEgR9o8E4kUSMpw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
