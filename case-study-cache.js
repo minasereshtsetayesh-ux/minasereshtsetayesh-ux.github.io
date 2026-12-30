@@ -1,7 +1,6 @@
 /* Cache only prefetched case study pages. Ordinary navigation still works when
  * the worker is unavailable, installing or has no fresh copy. */
 const cacheName = "portfolio-case-studies-v1";
-const assetCacheName = "portfolio-assets-v2";
 const maxAge = 5 * 60 * 1000;
 let pending = Promise.resolve();
 
@@ -10,7 +9,10 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
 });
 
 function isCaseStudy(url) {
@@ -56,14 +58,4 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (!url.pathname.startsWith("/_next/static/") && !url.pathname.startsWith("/images/")) return;
-  event.respondWith(
-    caches.open(assetCacheName).then(async (cache) => {
-      const cached = await cache.match(event.request);
-      if (cached) return cached;
-      const response = await fetch(event.request);
-      if (response.ok) await cache.put(event.request, response.clone());
-      return response;
-    }),
-  );
 });
